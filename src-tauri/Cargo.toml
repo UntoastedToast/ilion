@@ -1,6 +1,6 @@
 [package]
 name = "ilion"
-version = "0.1.0"
+version = "0.1.1"
 description = "Unofficial desktop app for ILIAS with extra features"
 license = "GPL-3.0-only"
 publish = false
