@@ -37,11 +37,14 @@ pub fn create(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
         .on_navigation({
             let handle = handle.clone();
             move |url| {
-                let allowed = ilias::is_ilias(url) || url.as_str() == "about:blank";
-                if !allowed && link_kind(url) == LinkKind::External {
-                    open_external(&handle, url);
+                match link_kind(url) {
+                    LinkKind::Ilias => true,
+                    LinkKind::External => {
+                        open_external(&handle, url);
+                        false
+                    }
+                    LinkKind::Other => url.as_str() == "about:blank",
                 }
-                allowed
             }
         })
         .on_new_window(move |url, _| {

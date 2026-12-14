@@ -29,12 +29,12 @@ pub fn js(parts: &[&str]) -> String {
     parts.join("\n;\n") + "\n"
 }
 
-/// Plugin "ilion" ("core" is reserved): defines `window.Ilion` for the feature scripts.
+/// Plugin "ilion" ("core" is reserved): defines `window.Ilion` and runs the notice and link-handler scripts.
 /// Must be registered first: plugin scripts run in registration order.
 pub fn init() -> TauriPlugin<Wry> {
     // The page scripts learn the active instance only from this literal.
     let prelude = format!("globalThis.Ilion = {{ instance: {} }};", instance::active().js_json());
-    Builder::new("ilion").js_init_script(js(&[&prelude, include_str!("ilion.js")])).build()
+    Builder::new("ilion").js_init_script(js(&[&prelude, include_str!("ilion.js"), include_str!("links.js")])).build()
 }
 
 /// Page-load hook for the main window, only once a page finished loading.
