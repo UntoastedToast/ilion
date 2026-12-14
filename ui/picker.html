@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost">
+<meta name="last-instance" content="">
+<title>Ilion: Instanz wählen</title>
+<link rel="stylesheet" href="picker.css">
+</head>
+<body>
+<header class="bar">
+  <h1 class="brand">Ilion</h1>
+  <p class="tag">Desktop-App für ILIAS</p>
+</header>
+<main>
+  <div class="intro">
+    <h2 id="lead">Wähle deine ILIAS-Instanz.</h2>
+    <p>Hier meldest du dich an. Die Auswahl merkt sich Ilion für den nächsten Start.</p>
+  </div>
+  <section class="card">
+    <div class="tools">
+      <label class="search">
+        <span class="sr">Instanz suchen</span>
+        <svg class="mag" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+        <input id="q" type="search" placeholder="Name oder Adresse suchen" autocomplete="off" spellcheck="false">
+      </label>
+      <p id="count" class="count" aria-live="polite"></p>
+    </div>
+    <ul id="list" role="listbox" aria-labelledby="lead"></ul>
+    <p id="empty" class="empty" role="status" hidden>Keine Instanz gefunden. Neue Instanzen ergänzt du mit einer Datei in <code>instances/</code>, siehe CONTRIBUTING.</p>
+  </section>
+</main>
+<footer class="actions">
+  <p class="hint">Du kannst die Instanz später in der oberen Leiste wechseln.</p>
+  <button id="go" type="button" disabled>Weiter</button>
+</footer>
+<script type="application/json" id="instances">[]</script>
+<script src="picker.js"></script>
+</body>
+</html>

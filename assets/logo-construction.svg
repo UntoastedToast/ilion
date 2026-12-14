@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="1024" height="1024">
+<rect width="128" height="128" rx="28" fill="#003f5a"/>
+<g opacity=".35">
+<g fill="#fff">
+<rect x="24" y="20" width="80" height="8"/>
+<rect x="36" y="28" width="56" height="12"/>
+<circle cx="36" cy="36" r="8"/>
+<circle cx="92" cy="36" r="8"/>
+<rect x="48" y="40" width="32" height="48"/>
+<rect x="36" y="88" width="56" height="8"/>
+<rect x="24" y="96" width="80" height="8"/>
+</g>
+<g fill="#00587c">
+<circle cx="36" cy="36" r="4"/>
+<circle cx="92" cy="36" r="4"/>
+<rect x="56" y="44" width="4" height="40"/>
+<rect x="68" y="44" width="4" height="40"/>
+</g>
+<rect x="24" y="104" width="80" height="4" fill="#42bce3"/>
+</g>
+<g stroke="#42bce3" stroke-width=".25" opacity=".45">
+<path d="M4 0V128M8 0V128M12 0V128M16 0V128M20 0V128M24 0V128M28 0V128M32 0V128M36 0V128M40 0V128M44 0V128M48 0V128M52 0V128M56 0V128M60 0V128M68 0V128M72 0V128M76 0V128M80 0V128M84 0V128M88 0V128M92 0V128M96 0V128M100 0V128M104 0V128M108 0V128M112 0V128M116 0V128M120 0V128M124 0V128"/>
+<path d="M0 4H128M0 8H128M0 12H128M0 16H128M0 24H128M0 28H128M0 32H128M0 36H128M0 40H128M0 44H128M0 48H128M0 52H128M0 56H128M0 60H128M0 68H128M0 72H128M0 76H128M0 80H128M0 84H128M0 88H128M0 92H128M0 96H128M0 100H128M0 108H128M0 112H128M0 116H128M0 120H128M0 124H128"/>
+</g>
+<g fill="none" stroke-width=".5">
+<path stroke="#ff4fa3" d="M64 0V128M0 64H128"/>
+<rect stroke="#ffd34f" stroke-dasharray="2 1" x="20" y="20" width="88" height="88"/>
+<rect stroke="#ff4fa3" stroke-dasharray="1 1" x="24" y="20" width="80" height="88"/>
+<circle stroke="#ffd34f" cx="36" cy="36" r="8"/>
+<circle stroke="#ffd34f" cx="92" cy="36" r="8"/>
+<path stroke="#ffd34f" d="M48 40V88M80 40V88M36 88V96M92 88V96"/>
+</g>
+</svg>

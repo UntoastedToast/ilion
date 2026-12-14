@@ -1,0 +1,10 @@
+{
+  "id": "uni-koeln",
+  "name": "Universität zu Köln",
+  "host": "www.ilias.uni-koeln.de",
+  "basePath": "/ilias/",
+  "clientId": "uk",
+  "loginPath": "login.php",
+  "startupPath": "ilias.php",
+  "titleSuffix": ": ILIAS Uni Köln"
+}

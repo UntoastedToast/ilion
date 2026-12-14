@@ -1,0 +1,29 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Ilion",
+  "identifier": "app.ilion",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null
+    },
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "shortDescription": "Inoffizielle Desktop-App für ILIAS mit Zusatzfunktionen",
+    "longDescription": "Ilion ist eine inoffizielle Desktop-App für ILIAS mit Zusatzfunktionen. Die Funktionen sind getrennte Module und lassen sich erweitern.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  },
+  "mainBinaryName": "ilion"
+}

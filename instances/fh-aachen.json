@@ -1,0 +1,10 @@
+{
+  "id": "fh-aachen",
+  "name": "FH Aachen",
+  "host": "www.ili.fh-aachen.de",
+  "basePath": "/",
+  "clientId": "elearning",
+  "loginPath": "login.php",
+  "startupPath": "ilias.php",
+  "titleSuffix": ": ILIAS"
+}

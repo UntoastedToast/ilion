@@ -1,0 +1,1 @@
+{"name":"ilion","private":true,"type":"module","scripts":{"tauri":"tauri","dev":"tauri dev --no-dev-server","test":"vitest run"},"devDependencies":{"@tauri-apps/cli":"^2.13.1","jsdom":"^31.3.0","vitest":"^5.1.2"}}
