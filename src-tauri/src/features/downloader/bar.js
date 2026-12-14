@@ -4,7 +4,7 @@
 
   const MAX_ENQUEUE = 200; // Rust rejects more than 200 ref_ids per enqueue
   const ENQUEUE_ERR = 'Fehler beim Einreihen';
-  const { el, picks } = U;
+  const { el, picks, show } = U;
   const mgrs = new WeakMap(); // doc -> download manager
 
   // One place that derives all selection-dependent UI (master box, bar, status colors).
@@ -21,12 +21,12 @@
     }
     const bar = doc.getElementById('ilion-bar');
     if (!bar) return;
-    bar.hidden = n === 0 && doc.getElementById('ilion-status').textContent === '';
+    show(bar, n > 0 || doc.getElementById('ilion-status').textContent !== '');
     const btn = doc.getElementById('ilion-load');
-    btn.hidden = n === 0;
+    show(btn, n > 0);
     btn.textContent = n === 1 ? '1 Datei laden' : `${n} Dateien laden`;
     const count = doc.getElementById('ilion-count');
-    count.hidden = n === 0;
+    show(count, n > 0);
     count.textContent = `${n} ausgewählt`;
     doc.getElementById('ilion-all').textContent = all ? 'Auswahl aufheben' : 'Alle auswählen';
   });
@@ -62,21 +62,21 @@
     root.dataset.ilionStarted = '1';
 
     if (!doc.getElementById('ilion-style')) (doc.head || root).append(el(doc, 'style', { id: 'ilion-style', textContent: U.CSS }));
-    const bar = el(doc, 'div', { id: 'ilion-bar' });
+    const bar = el(doc, 'div', { id: 'ilion-bar', className: 'ilion-fx' });
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Ilion Downloads');
-    const btn = el(doc, 'button', { id: 'ilion-load', type: 'button' });
+    const btn = el(doc, 'button', { id: 'ilion-load', type: 'button', className: 'ilion-fx ilion-w' });
     const status = el(doc, 'span', { id: 'ilion-status' });
     status.setAttribute('aria-live', 'polite');
     const all = el(doc, 'button', { id: 'ilion-all', type: 'button' });
     const close = el(doc, 'button', { id: 'ilion-close', type: 'button' });
     close.setAttribute('aria-label', 'Schließen');
-    bar.hidden = true;
+    show(bar, false);
     bar.dataset.kind = 'ok';
     const mgr = U.manager(doc, bridge);
     mgrs.set(doc, mgr);
-    bar.append(el(doc, 'span', { id: 'ilion-count' }), all, btn, el(doc, 'span', { id: 'ilion-spacer' }), status,
-      mgr.nodes.open, mgr.nodes.details, close, mgr.nodes.panel);
+    bar.append(el(doc, 'span', { id: 'ilion-count', className: 'ilion-fx ilion-w' }), all, btn, el(doc, 'span', { id: 'ilion-spacer' }), status,
+      mgr.nodes.open, mgr.nodes.details, close, mgr.nodes.fold);
     doc.body.append(bar);
 
     refresh(doc);

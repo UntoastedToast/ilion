@@ -16,7 +16,7 @@
 #ilion-notice span{min-width:0}
 #ilion-notice b{display:block;font-size:16px;font-weight:600}
 #ilion-notice small{display:block;margin-top:2px;font-size:14px;opacity:.88;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (prefers-reduced-motion:no-preference){#ilion-notice>div{animation:ilion-notice-in .2s ease-out}@keyframes ilion-notice-in{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}}`;
+${U.motion.only(`#ilion-notice>div{animation:ilion-notice-in ${U.motion.dur} ${U.motion.ease}}@keyframes ilion-notice-in{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}`)}`;
   let timer;
 
   /** kind is 'ok' | 'warn'; detail is an optional second line. Text goes in via textContent only. */

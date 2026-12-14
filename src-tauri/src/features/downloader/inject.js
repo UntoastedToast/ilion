@@ -3,6 +3,8 @@
   const U = ((globalThis.Ilion = globalThis.Ilion || {}).downloader = globalThis.Ilion.downloader || {});
   const BROKEN = 'Ilion: Datei-Erkennung defekt – Muster in features/downloader/selectors.js prüfen';
   const el = (U.el = (doc, tag, props = {}) => Object.assign(doc.createElement(tag), props));
+  /** The one show/hide switch of the UI: `hidden` is the state, `inert` drops focus and clicks at once while a collapsed node still fades out. */
+  U.show = (node, on) => { node.hidden = !on; node.toggleAttribute('inert', !on); };
   const picks = (U.picks = (doc) => [...doc.querySelectorAll('.ilion-pick')]);
   const titles = (U.titles = new WeakMap()); // doc -> Map(refId -> title) for the manager list
   let lastClicked = null;

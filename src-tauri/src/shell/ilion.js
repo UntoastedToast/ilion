@@ -3,6 +3,13 @@
   const U = (globalThis.Ilion = globalThis.Ilion || {});
   const { host, base, loginPath, startupPath } = U.instance;
 
+  /** The one motion language of the injected UI: tokens plus the reduced-motion gate (motion rules go through `only`). */
+  U.motion = {
+    dur: '.18s',
+    ease: 'cubic-bezier(.2,0,0,1)',
+    only: (css) => `@media (prefers-reduced-motion:no-preference){${css}}`,
+  };
+
   U.isLoginPage = ({ pathname }) => pathname === loginPath;
 
   U.isLoginFlow = ({ pathname, search }) => pathname === loginPath

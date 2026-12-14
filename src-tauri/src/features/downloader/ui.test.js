@@ -330,12 +330,40 @@ test('Manager: Fehler-Zeile und Anmeldepause', () => {
 test('Manager: Auswahlzeile bleibt vor der Liste', () => {
   const doc = mgr(); Ilion.downloader.progress(P(RUN), doc); box(doc, 111).click();
   const kids = [...doc.querySelector('#ilion-bar').children].map((c) => c.id);
-  expect(kids.indexOf('ilion-count')).toBeLessThan(kids.indexOf('ilion-panel'));
-  expect(kids.at(-1)).toBe('ilion-panel');
+  expect(kids.indexOf('ilion-count')).toBeLessThan(kids.indexOf('ilion-fold'));
+  expect(kids.at(-1)).toBe('ilion-fold');
 });
 test('Manager: Liste ist per Tastatur scrollbar, eingeklappt nicht im Tab-Pfad', () => {
   const doc = mgr(); Ilion.downloader.progress(P(RUN), doc);
   expect([panel(doc).getAttribute('role'), panel(doc).getAttribute('aria-label'), panel(doc).tabIndex]).toEqual(['region', 'Downloads', 0]);
   Ilion.downloader.progress(P(FIN), doc); vi.advanceTimersByTime(5100);
   expect(panel(doc).hasAttribute('tabindex')).toBe(false);
+});
+
+// Motion
+test('show: hidden und inert wechseln gemeinsam, nichts Eingeklapptes ist fokussierbar', () => {
+  const doc = mgr(); Ilion.downloader.progress(P(FIN), doc); // collapsed: details visible, panel and open button follow state
+  const bar = doc.querySelector('#ilion-bar'), d = doc.querySelector('#ilion-details');
+  for (const n of bar.querySelectorAll('.ilion-fx')) expect(n.hasAttribute('inert')).toBe(n.hidden);
+  expect(panel(doc).hidden && panel(doc).hasAttribute('inert')).toBe(true);
+  expect(doc.querySelector('#ilion-fold').hidden).toBe(true);
+  d.click();
+  for (const n of bar.querySelectorAll('.ilion-fx')) expect(n.hasAttribute('inert')).toBe(n.hidden);
+  expect([panel(doc).hidden, doc.querySelector('#ilion-fold').hidden]).toEqual([false, false]);
+  Ilion.downloader.show(d, false);
+  expect([d.hidden, d.hasAttribute('inert')]).toEqual([true, true]);
+  Ilion.downloader.show(d, true);
+  expect([d.hidden, d.hasAttribute('inert')]).toEqual([false, false]);
+});
+test('Bewegung nur hinter prefers-reduced-motion:no-preference, eine Sprache', () => {
+  const css = Ilion.downloader.CSS, { dur, ease, only } = Ilion.motion;
+  const gated = only('X');
+  expect(gated).toBe('@media (prefers-reduced-motion:no-preference){X}');
+  const start = css.indexOf('@media (prefers-reduced-motion:no-preference)');
+  expect(start).toBeGreaterThan(-1);
+  const outside = css.slice(0, start) + css.slice(css.indexOf('@keyframes ilion-in'));
+  expect(outside).not.toMatch(/transition|animation/);
+  expect(css).toContain(`${dur} ${ease}`);
+  expect(css).not.toMatch(/ease-out|\.16s/);
+  expect(css).toContain('@media (prefers-reduced-motion:reduce){#ilion-bar[hidden]');
 });
