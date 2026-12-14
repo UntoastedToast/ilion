@@ -50,6 +50,27 @@ Say you want a feature called `hello`. The smallest one in the repo is `features
 
 4. **Tests, README, table:** put `hello.test.js` (or a Rust test) next to your code, write a short `README.md` in your folder, and add a row to the feature table in the main `README.md`.
 
+### Showing a message
+
+Use the built-in notice for short feedback such as "saved" or "didn't work". It is a small banner at the top centre of the page. When the downloads bar is open it appears just below it. It hides itself after about 5 seconds, and it stays while the mouse is over it.
+
+```js
+Ilion.notice('Gespeichert', { detail: 'Kurs 123', kind: 'ok' }); // kind: 'ok' | 'warn'
+```
+
+From Rust, pass the window and the same three things:
+
+```rust
+shell::notice::show(&window, "Text", "detail", shell::notice::Kind::Warn);
+```
+
+A few rules:
+
+- Plain text only, no HTML. Pass a host, never a full URL, and nothing personal.
+- One message at a time: a new one replaces the old one.
+- The text is German, like the rest of the UI.
+- It is loaded before all features, so it is always there. Please don't build your own toast.
+
 ### If your feature needs a Rust command
 
 The ILIAS page is untrusted, so it can only call commands that are listed by hand:

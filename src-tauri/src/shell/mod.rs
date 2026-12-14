@@ -1,6 +1,7 @@
 pub mod capability;
 pub mod ilias;
 pub mod instance;
+pub mod notice;
 pub mod picker;
 pub mod window;
 
@@ -34,7 +35,7 @@ pub fn js(parts: &[&str]) -> String {
 pub fn init() -> TauriPlugin<Wry> {
     // The page scripts learn the active instance only from this literal.
     let prelude = format!("globalThis.Ilion = {{ instance: {} }};", instance::active().js_json());
-    Builder::new("ilion").js_init_script(js(&[&prelude, include_str!("ilion.js"), include_str!("links.js")])).build()
+    Builder::new("ilion").js_init_script(js(&[&prelude, include_str!("ilion.js"), include_str!("notice.js"), include_str!("links.js")])).build()
 }
 
 /// Page-load hook for the main window, only once a page finished loading.

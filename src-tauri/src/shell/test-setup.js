@@ -13,3 +13,4 @@ globalThis.Ilion = {
   },
 };
 await import('./ilion.js');
+await import('./notice.js');
