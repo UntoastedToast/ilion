@@ -39,6 +39,15 @@ It's built with [Tauri](https://tauri.app). Each ILIAS instance is one small fil
 
 Every feature is a small module with its own README.
 
+## Supported universities
+
+| University | Instance file |
+| --- | --- |
+| University of Cologne (Universität zu Köln) | [`uni-koeln.json`](instances/uni-koeln.json) |
+| FH Aachen | [`fh-aachen.json`](instances/fh-aachen.json) |
+
+Is your university missing? Adding one takes a single small file, see [CONTRIBUTING.md](CONTRIBUTING.md#adding-an-ilias-instance).
+
 ## Download
 
 Grab the latest build for your system from the [Releases page](https://github.com/UntoastedToast/ilion/releases):

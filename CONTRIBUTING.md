@@ -100,7 +100,7 @@ An instance is one JSON file in `instances/`. Copy `instances/uni-koeln.json` to
 | `loginPath`, `startupPath` | Usually `login.php` and `ilias.php` |
 | `titleSuffix` | What ILIAS adds to the tab title, like `: ILIAS Example` |
 
-`cargo test` checks every file in `instances/`. In your pull request, please include the address of a sample course page so the file detection can be checked. To try your instance, pick it in the app (menu Instanz → Instanz wechseln…) or start with `ILION_INSTANCE=<id> npm run dev`.
+`cargo test` checks every file in `instances/`. In your pull request, please include the address of a sample course page so the file detection can be checked. Please also add a row for it to the list of supported universities in the README. To try your instance, pick it in the app (menu Instanz → Instanz wechseln…) or start with `ILION_INSTANCE=<id> npm run dev`.
 
 ## Releasing
 
