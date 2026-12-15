@@ -1,3 +1,4 @@
+<!-- markdownlint-disable MD033 -->
 <p align="center">
   <img src="assets/logo.svg" width="112" height="112" alt="Ilion logo">
 </p>
@@ -10,11 +11,12 @@
 </p>
 
 <p align="center">
-  <a href="../../releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/UntoastedToast/ilion?include_prereleases&sort=semver"></a>
+  <a href="https://github.com/UntoastedToast/ilion/releases"><img src="https://img.shields.io/github/v/release/UntoastedToast/ilion?include_prereleases&sort=semver" alt="Latest version"></a>
+  <a href="https://tauri.app"><img src="https://img.shields.io/badge/built%20with-Tauri-FFC131?logo=tauri&logoColor=white" alt="Built with Tauri"></a>
 </p>
 
 <p align="center">
-  <a href="../../releases">Download</a> |
+  <a href="#download">Download</a> |
   <a href="#features">Features</a> |
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
@@ -35,11 +37,11 @@ It's built with [Tauri](https://tauri.app). Each ILIAS instance is one small fil
 | [Downloader](src-tauri/src/features/downloader/README.md) | Select several files in a course and download them to a folder |
 | [Loading bar](src-tauri/src/features/loading/README.md) | Shows a progress bar while ILIAS loads a page |
 
-Every feature is a small module with its own README. To add one, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Every feature is a small module with its own README.
 
 ## Download
 
-Grab the latest build for your system from the [Releases page](../../releases):
+Grab the latest build for your system from the [Releases page](https://github.com/UntoastedToast/ilion/releases):
 
 | System | File |
 | --- | --- |
